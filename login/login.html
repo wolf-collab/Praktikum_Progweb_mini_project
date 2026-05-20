@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk Tangan Pengharapan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <a href="index.html" class="logo">
+            <span class="logo-text">Tangan<span>Pengharapan</span></span>
+        </a>
+        <nav>
+            <a href="index.html">Beranda</a>
+            <a href="index.html">Kampanye</a>
+            <a href="index.html">Tentang Kami</a>
+            <a href="login.html" class="btn-login-nav active">Masuk</a>
+        </nav>
+    </div>
+</header>
+
+<header style="display: none;">
+    <h1>Login</h1>
+</header>
+
+<main>
+    <div class="login-wrapper">
+        <div class="login-container">
+
+            <div class="login-left">
+                <h2>Bergabung dan <span>Buat Perubahan</span> Nyata</h2>
+                <p>Masuk ke akun Anda untuk mengelola donasi, memantau kampanye, atau memulai penggalangan dana baru.</p>
+                <div class="login-feature">
+                    <span>Pantau status donasi Anda secara real-time</span>
+                </div>
+                <div class="login-feature">
+                    <span>Kelola kampanye & laporan keuangan</span>
+                </div>
+                <div class="login-feature">
+                    <span>Dapatkan kabar terupdate dari kampanye pilihan</span>
+                </div>
+                <div class="login-feature">
+                    <span>Lihat riwayat & jumlah donasi Anda</span>
+                </div>
+                <div style="margin-top:32px; padding-top:24px; border-top:1px solid rgba(255,255,255,0.15);">
+                    <div style="font-size:13px; opacity:0.7; margin-bottom:8px;">Dipercaya oleh</div>
+                    <div style="font-size:22px; font-weight:800; color:var(--orange);">8.400+ Donatur</div>
+                    <div style="font-size:13px; opacity:0.7;">di seluruh Indonesia</div>
+                </div>
+            </div>
+
+            <div class="login-right">
+                <h3>Selamat Datang!</h3>
+                <p class="login-sub">Silakan masuk dengan akun Anda</p>
+
+                <div class="login-tabs">
+                    <button class="login-tab active" id="tab-donatur" type="button" onclick="switchTab('donatur')">Donatur</button>
+                    <button class="login-tab" id="tab-pengelola" type="button" onclick="switchTab('pengelola')">Pengelola Kampanye</button>
+                </div>
+
+                <form action="" method="post" class="login" id="loginForm">
+                    
+                    <div class="form-group field">
+                        <label for="name">Username/Email:</label>
+                        <input type="text" name="name" id="name" placeholder="Masukkan email atau username" required/>
+                    </div>
+
+                    <div class="form-group field">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                            <label for="pass" style="margin-bottom:0;">Password:</label>
+                            <a href="#" class="forgot-link">Lupa kata sandi?</a>
+                        </div>
+                        <div style="position:relative;">
+                            <input type="password" name="pass" id="pass" placeholder="Masukkan kata sandi" style="padding-right:44px;" required/>
+                            <button type="button" onclick="togglePassword()" style="position:absolute; right:12px; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; font-size:18px;" id="eyeBtn">👁️</button>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; align-items:center; gap:8px; margin-bottom:20px;">
+                        <input type="checkbox" id="ingat" style="width:16px; height:16px; cursor:pointer; accent-color:var(--green-dark);">
+                        <label for="ingat" style="font-size:13px; color:var(--gray-700); cursor:pointer;">Ingat saya di perangkat ini</label>
+                    </div>
+
+                    <div id="loginError" style="display:none; background:#fee2e2; border:1px solid #fca5a5; border-radius:var(--radius-sm); padding:12px; font-size:13px; color:#991b1b; margin-bottom:16px;">
+                        ❌ Email atau kata sandi salah. Silakan coba lagi.
+                    </div>
+
+                    <div class="field">
+                        <input type="submit" value="Masuk ke Akun" id="login-btn" class="btn btn-primary" style="width:100%; justify-content:center; font-size:15px; padding:13px; cursor:pointer; border:none; border-radius:8px;" required/>
+                    </div>
+                </form>
+
+                <p class="register-text" style="text-align: center; margin-top: 16px;">
+                    Belum punya akun? <a href="#">Daftar Gratis →</a>
+                </p>
+
+                <div style="font-size:11px; color:var(--gray-500); text-align:center; margin-top:16px; line-height:1.6;">
+                    Dengan masuk, Anda menyetujui <a href="#" style="color:var(--green-mid);">Syarat & Ketentuan</a> 
+                    serta <a href="#" style="color:var(--green-mid);">Kebijakan Privasi</a> TanganPengharapan.
+                </div>
+
+            </div>
+        </div>
+    </div>
+</main>
+<footer>
+    <div class="footer-inner">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <span class="logo-text">Tangan<span>Pengharapan</span></span>
+                <p>Website pengumpulan dana sosial terpercaya yang menghubungkan donatur dengan penggalang dana di seluruh Indonesia.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navigasi</h4>
+                <a href="index.html">Beranda</a>
+                <a href="index.html">Kampanye Aktif</a>
+                <a href="login.html">Masuk</a>
+                <a href="#">Buat Kampanye</a>
+            </div>
+            <div class="footer-col">
+                <h4>Bantuan</h4>
+                <a href="#">Cara Donasi</a>
+                <a href="#">Cara Membuat Kampanye</a>
+                <a href="#">Syarat & Ketentuan</a>
+                <a href="#">Kebijakan Privasi</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2026 TanganPengharapan | Kelompok 9 Kevin Surya (71241150), Jeremy Fidelio (71241071), Gilbert Danelle Lo (71241072)</div>
+</footer>
+<script>
+    function switchTab(type) {
+        document.getElementById('tab-donatur').classList.remove('active');
+        document.getElementById('tab-pengelola').classList.remove('active');
+        document.getElementById('tab-' + type).classList.add('active');
+    }
+
+    var showingPass = false;
+    function togglePassword() {
+        var input = document.getElementById('loginPassword');
+        showingPass = !showingPass;
+        input.type = showingPass ? 'text' : 'password';
+        document.getElementById('eyeBtn').textContent = showingPass ? '🙈' : '👁️';
+    }
+
+    function doLogin() {
+        var email = document.getElementById('loginEmail').value.trim();
+        var pass = document.getElementById('loginPassword').value;
+        var errBox = document.getElementById('loginError');
+        if (!email || !pass) {
+            errBox.textContent = '❌ Email dan kata sandi tidak boleh kosong.';
+            errBox.style.display = 'block';
+            return;
+        }
+        errBox.style.display = 'none';
+        alert('Login berhasil! (Halaman belum fungsional sepenuhnya)');
+    }
+</script>
+
+</body>
+</html>
+
